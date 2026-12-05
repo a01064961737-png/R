@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VENTURE MASTER — 발명과 창업 기말고사 완벽 마스터</title>
+  <style>
+    /* =====================================================================
+       1. RESET & VERCEL TOUCH-SAFE BASE STYLES
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-obsidian: #070B14;
+      --bg-panel: rgba(15, 23, 42, 0.84);
+      --bg-card: rgba(20, 30, 52, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(0, 229, 255, 0.35);
+      --cyan: #00E5FF;
+      --cyan-dim: rgba(0, 229, 255, 0.14);
+      --gold: #FFB800;
+      --gold-dim: rgba(255, 184, 0, 0.15);
+      --crimson: #FF3B5C;
+      --crimson-dim: rgba(255, 59, 92, 0.16);
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Decorative Background Layer: STRICT pointer-events: none & z-index: 0 */
+    .bg-cyber-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(0, 229, 255, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(255, 184, 0, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(255, 59, 92, 0.08) 0%, transparent 45%),
+        linear-gradient(to right, rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Interactive App Container: z-index: 10 */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 540px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.72);
+    }
+
+    /* Interactive Controls Safety Rule */
+    button, input, select, label, .interactive-card, .recall-pill {
+      position: relative;
+      z-index: 10;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      outline: none;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* =====================================================================
+       2. STICKY HEADER & 4 NAVIGATION TABS
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px 10px 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #00E5FF 0%, #FFB800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mastery-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(255, 184, 0, 0.4);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 0 8px 8px 8px;
+    }
+
+    .nav-tab-btn {
+      padding: 9px 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(255, 184, 0, 0.12));
+      border-color: var(--border-cyan);
+      color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.16);
+    }
+
+    /* =====================================================================
+       3. MAIN CONTENT & GLASS CARDS
+       ===================================================================== */
+    .tab-panel {
+      display: none;
+      flex: 1;
+      padding: 16px 14px 42px 14px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 10;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .glass-card.cyan-glow {
+      border-color: var(--border-cyan);
+      box-shadow: 0 8px 26px rgba(0, 229, 255, 0.08);
+    }
+
+    .glass-card.gold-glow {
+      border-color: rgba(255, 184, 0, 0.35);
+      box-shadow: 0 8px 26px rgba(255, 184, 0, 0.08);
+    }
+
+    .glass-card.crimson-glow {
+      border-color: rgba(255, 59, 92, 0.45);
+      box-shadow: 0 8px 28px rgba(255, 59, 92, 0.14);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill-cyan {
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .pill-gold {
+      background: var(--gold-dim);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      color: var(--gold);
+    }
+
+    .pill-crimson {
+      background: var(--crimson-dim);
+      border: 1px solid rgba(255, 59, 92, 0.4);
+      color: #FF758F;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    /* =====================================================================
+       4. TAB 1: 8대 목차 암기맵 & ACTIVE RECALL
+       ===================================================================== */
+    .score-split-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      overflow: hidden;
+      margin: 8px 0 12px 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-split-70 {
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, #00E5FF, #38BDF8);
+    }
+
+    .score-split-30 {
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(90deg, #FFB800, #FF3B5C);
+    }
+
+    .btn-recall-toggle {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-recall-toggle.on {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 184, 0, 0.18));
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Active Recall Blur Targets */
+    .recall-pill {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 0 5px;
+      transition: filter 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.recall-mode .recall-pill:not(.revealed) {
+      filter: blur(5.5px);
+      background-color: rgba(0, 229, 255, 0.22);
+      user-select: none;
+    }
+
+    body.recall-mode .recall-pill.revealed {
+      filter: none;
+      background-color: rgba(255, 184, 0, 0.2);
+      color: #FFE082;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .rule-chip {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .rule-chip-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rule-chip-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .principle-list {
+      margin: 8px 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .principle-list li {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 59, 92, 0.08);
+      border-left: 3px solid var(--crimson);
+    }
+
+    .toc-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-item.crisis-zone {
+      border-color: rgba(255, 59, 92, 0.42);
+      background: linear-gradient(180deg, rgba(255, 59, 92, 0.09), rgba(15, 23, 42, 0.92));
+    }
+
+    .toc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toc-num-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .toc-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toc-item.crisis-zone .toc-num-badge {
+      background: var(--crimson-dim);
+      border-color: rgba(255, 59, 92, 0.5);
+      color: #FF758F;
+    }
+
+    .toc-core {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #E2E8F0;
+    }
+
+    .toc-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       5. TAB 2: 1억 & EVENT 01 CRISIS SIMULATOR
+       ===================================================================== */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(255, 184, 0, 0.14));
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .cap-meter-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .cap-meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .cap-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .cap-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00E5FF, #10B981);
+      transition: width 0.25s ease;
+    }
+
+    .cap-bar-fill.over {
+      background: var(--crimson);
+    }
+
+    .cap-sub-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .inputs-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .input-box {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .input-box.highlight-reserve {
+      border-color: rgba(255, 184, 0, 0.45);
+      background: rgba(255, 184, 0, 0.06);
+    }
+
+    .input-box label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .input-box.highlight-reserve label {
+      color: var(--gold);
+    }
+
+    .input-unit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sim-num-input {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-num-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .unit-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pnl-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-cyan);
+      text-align: center;
+    }
+
+    .pnl-col-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .pnl-col-val {
+      font-size: 15px;
+      font-weight: 900;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* EVENT 01 Crisis Trigger */
+    .drop-selector {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid rgba(255, 59, 92, 0.35);
+    }
+
+    .drop-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .drop-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-crisis-trigger {
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF3B5C 0%, #D90429 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(255, 59, 92, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .crisis-result-box {
+      display: none;
+      margin-top: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .crisis-result-box.open {
+      display: flex;
+    }
+
+    .golden-rules-alert {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 59, 92, 0.14);
+      border: 1.5px solid var(--crimson);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFE4E6;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .crisis-math-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .math-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .survival-banner {
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .survival-banner.safe {
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #A7F3D0;
+    }
+
+    .survival-banner.warn {
+      background: var(--gold-dim);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      color: #FDE68A;
+    }
+
+    .lever-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      width: 100%;
+      color: var(--text-main);
+    }
+
+    .lever-check-item.checked {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.09);
+    }
+
+    .lever-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .lever-check-item.checked .lever-checkbox {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #070B14;
+    }
+
+    /* =====================================================================
+       6. TAB 3: 20-QUESTION SPEED CBT
+       ===================================================================== */
+    .cbt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-mini-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cbt-mini-btn.active-cyan {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .cbt-mini-btn.active-crimson {
+      background: var(--crimson-dim);
+      border-color: var(--crimson);
+      color: #FF758F;
+    }
+
+    .cbt-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .cbt-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00E5FF, #FFB800);
+      transition: width 0.25s ease;
+    }
+
+    .q-stem {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.58;
+      margin: 10px 0 14px 0;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.opt-correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald);
+      color: #ECFDF5;
+      font-weight: 800;
+    }
+
+    .opt-btn.opt-correct .opt-letter {
+      background: var(--emerald);
+      color: #070B14;
+    }
+
+    .opt-btn.opt-wrong {
+      background: rgba(255, 59, 92, 0.2);
+      border-color: var(--crimson);
+      color: #FFE4E6;
+      font-weight: 800;
+    }
+
+    .opt-btn.opt-wrong .opt-letter {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.opt-dim {
+      opacity: 0.48;
+    }
+
+    .feedback-drawer {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feedback-drawer.hold-wrong {
+      background: rgba(255, 59, 92, 0.12);
+      border: 1.5px solid var(--crimson);
+    }
+
+    .feedback-drawer.pass-correct {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid var(--emerald);
+    }
+
+    .exp-text {
+      font-size: 12.5px;
+      color: #F1F5F9;
+      line-height: 1.55;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.72);
+    }
+
+    .btn-primary-next {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00E5FF 0%, #0284C7 100%);
+      color: #070B14;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .btn-hold-next {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FF3B5C 0%, #E11D48 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .cbt-nav-footer {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+    }
+
+    .btn-nav-prev {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .btn-nav-next {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.16);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    /* =====================================================================
+       7. TAB 4: 100점 실전 답안지 & 60초 백지 복원 체크리스트
+       ===================================================================== */
+    .model-card {
+      padding: 14px;
+      border-radius: 15px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--cyan);
+    }
+
+    .model-card.crisis-model {
+      border-left-color: var(--crimson);
+      background: linear-gradient(180deg, rgba(255, 59, 92, 0.08), rgba(15, 23, 42, 0.92));
+    }
+
+    .model-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .model-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.62;
+    }
+
+    .kw-cyan {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .kw-gold {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .kw-crimson {
+      color: #FF758F;
+      font-weight: 800;
+    }
+
+    .kw-emerald {
+      color: #34D399;
+      font-weight: 800;
+    }
+
+    .checklist-row {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .checklist-row.done {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .checklist-row.done .chk-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #070B14;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Background Layer (Strict pointer-events: none) -->
+  <div class="bg-cyber-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ===================================================================
+         STICKY TOP HEADER & 4 TABS
+         =================================================================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-title">VENTURE MASTER · 발명과 창업 기말(100점)</div>
+          <div class="brand-sub">개인별 창업사업계획서 수기 작성 · 70점 사전 + 30점 돌발</div>
+        </div>
+        <div id="mastery-badge" class="mastery-badge">숙련도 0%</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="메인 학습 탭">
+        <button type="button" class="nav-tab-btn active" data-tab="map">🗺️ 8대 목차</button>
+        <button type="button" class="nav-tab-btn" data-tab="sim">💰 1억·위기</button>
+        <button type="button" class="nav-tab-btn" data-tab="quiz">⚡ 실전 퀴즈</button>
+        <button type="button" class="nav-tab-btn" data-tab="ans">🏆 100점답안</button>
+      </nav>
+    </header>
+
+    <!-- ===================================================================
+         TAB 1: 🗺️ 8대 목차 암기맵 (ACTIVE RECALL)
+         =================================================================== -->
+    <main id="panel-map" class="tab-panel active">
+      <!-- Exam Structure & Active Recall Toggle -->
+      <section class="glass-card cyan-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">100점 배점 구조 (70점 vs 30점)</h2>
+          <span class="pill pill-gold">수요일 11시 · 동대로</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+          <span style="color:var(--cyan);">사전 준비 가능 (1~6번 · 70점)</span>
+          <span style="color:#FF758F;">당일 공개 변별력 (7~8번 · 30점)</span>
+        </div>
+        <div class="score-split-bar">
+          <div class="score-split-70"></div>
+          <div class="score-split-30"></div>
+        </div>
+
+        <button type="button" id="btn-recall-mode" class="btn-recall-toggle" data-action="toggle-recall">
+          <span>🙈 핵심 키워드 가림막 모드 (Active Recall)</span>
+          <span id="recall-state-label">OFF</span>
+        </button>
+      </section>
+
+      <!-- GAME RULES 6대 조건 -->
+      <section class="glass-card gold-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">🎮 GAME RULES · 오늘의 창업 6대 조건</h2>
+          <span class="pill pill-cyan">필수 암기</span>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-chip">
+            <div class="rule-chip-label">초기 창업자금</div>
+            <div class="rule-chip-val"><span class="recall-pill" style="color:var(--gold);">1억 원</span> (초과 금지)</div>
+          </div>
+          <div class="rule-chip">
+            <div class="rule-chip-label">창업 준비기간</div>
+            <div class="rule-chip-val"><span class="recall-pill" style="color:var(--cyan);">3개월</span> 준비 후 오픈</div>
+          </div>
+          <div class="rule-chip">
+            <div class="rule-chip-label">사업 운영 목표</div>
+            <div class="rule-chip-val"><span class="recall-pill" style="color:#34D399;">최소 1년 생존</span> 입증</div>
+          </div>
+          <div class="rule-chip">
+            <div class="rule-chip-label">추가 투자 및 대출</div>
+            <div class="rule-chip-val"><span class="recall-pill" style="color:#FF758F;">불가능</span> (1억 한도 내)</div>
+          </div>
+          <div class="rule-chip">
+            <div class="rule-chip-label">창업 분야</div>
+            <div class="rule-chip-val"><span class="recall-pill">제한 없음</span> (자유주제)</div>
+          </div>
+          <div class="rule-chip">
+            <div class="rule-chip-label">평가방식 / 자금 잔액</div>
+            <div class="rule-chip-val"><span class="recall-pill">개인별 수기 / 잔액 허용</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professor's 4 Anti-Deduction Principles -->
+      <section class="glass-card crimson-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">⚠️ 교수님 감점 방지 4대 원칙</h2>
+          <span class="pill pill-crimson">감점 주의</span>
+        </div>
+        <ul class="principle-list">
+          <li><strong>1. 사전 작성자료 반입 불가:</strong> 출력물·메모지·전자기기 컨닝 전면 금지. 머릿속 암기 후 <span class="recall-pill kw-crimson">개인별 수기 작성</span> 필수.</li>
+          <li><strong>2. "그냥은 없다 — 모든 선택과 숫자에 근거 작성":</strong> 통계·트렌드·1일 고객 수·영업일수·가동률 등 <span class="recall-pill kw-cyan">논리적 계산 근거</span>를 반드시 명시.</li>
+          <li><strong>3. 현실 시세보다 '논리적 일관성':</strong> 실제 상권 시세와 달라도 감점 없음. 단, <span class="recall-pill kw-gold">1억 원 초과 금지 · 고정비/변동비 구분 · 돌발 재계산</span> 엄격 채점.</li>
+          <li><strong>4. 변별력 핵심 기준:</strong> "자신이 설계한 사업계획을 <span class="recall-pill kw-crimson">예상치 못한 상황에 맞춰 얼마나 논리적으로 수정</span>할 수 있는가?"</li>
+        </ul>
+      </section>
+
+      <!-- 8-Section Blueprint Mount -->
+      <section class="glass-card">
+        <div class="section-header-row">
+          <h2 class="section-title">📋 8대 평가항목(목차) & 배점표</h2>
+          <span class="pill pill-cyan">총 100점</span>
+        </div>
+        <div id="toc-list-mount" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         TAB 2: 💰 1억 & 위기 시뮬레이터
+         =================================================================== -->
+    <main id="panel-sim" class="tab-panel">
+      <!-- 3 One-Tap Presets -->
+      <section class="glass-card">
+        <div class="section-header-row">
+          <h2 class="section-title">사업계획서 원클릭 프리셋</h2>
+          <span class="pill pill-gold">즉시 대입</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-preset="jachwi">🏆 자취렌트<br/><span style="font-size:10px; opacity:0.8;">100점 예시</span></button>
+          <button type="button" class="preset-btn" data-preset="nightfit">🏋️ NIGHT FIT<br/><span style="font-size:10px; opacity:0.8;">무인헬스장</span></button>
+          <button type="button" class="preset-btn" data-preset="custom">✍️ 내 아이디어<br/><span style="font-size:10px; opacity:0.8;">직접 입력</span></button>
+        </div>
+      </section>
+
+      <!-- 8-Item 1억 Capital Allocator -->
+      <section class="glass-card cyan-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">5. 창업자금 1억 원 배분 (MISSION 03)</h2>
+          <span class="pill pill-cyan">한도 10,000만</span>
+        </div>
+
+        <div class="cap-meter-box">
+          <div class="cap-meter-top">
+            <span>총 배분액: <strong id="sim-cap-total" style="color:var(--cyan);">10,000만 원</strong></span>
+            <span id="sim-cap-badge" class="pill pill-emerald">1억 한도 준수 ✓</span>
+          </div>
+          <div class="cap-bar-track">
+            <div id="sim-cap-bar" class="cap-bar-fill" style="width:100%;"></div>
+          </div>
+          <div class="cap-sub-row">
+            <span>미배분 잔액: <strong id="sim-cap-left" style="color:#FFFFFF;">0만 원</strong></span>
+            <span>총 예비 버팀목: <strong id="sim-cap-reserve" style="color:var(--gold);">3,000만 원</strong></span>
+          </div>
+        </div>
+
+        <div id="cap-inputs-mount" class="inputs-grid-2"></div>
+        <p style="margin:10px 0 0 0; font-size:11.5px; color:var(--text-muted); text-align:center;">
+          💡 "돈을 남기는 것도 경영전략이다 — 남은 현금은 예비 운영자금으로 활용!"
+        </p>
+      </section>
+
+      <!-- Monthly P&L Calculator -->
+      <section class="glass-card">
+        <div class="section-header-row">
+          <h2 class="section-title">6. 평소 월 매출 / 비용 / 이익 (MISSION 04)</h2>
+          <span class="pill pill-gold">5가지 숫자</span>
+        </div>
+
+        <div class="inputs-grid-2">
+          <div class="input-box">
+            <label for="sim-price">① 평균 결제금액 (객단가 P)</label>
+            <div class="input-unit-wrap">
+              <input id="sim-price" type="number" class="sim-num-input" data-sim-field="price" value="6" />
+              <span class="unit-tag">만 원</span>
+            </div>
+          </div>
+          <div class="input-box">
+            <label for="sim-qty">② 월 예상 결제 건수 (Q)</label>
+            <div class="input-unit-wrap">
+              <input id="sim-qty" type="number" class="sim-num-input" data-sim-field="qty" value="330" />
+              <span class="unit-tag">건</span>
+            </div>
+          </div>
+          <div class="input-box">
+            <label for="sim-fixed" style="color:var(--cyan);">⚓ 월 고정비 (임대·고정인건비)</label>
+            <div class="input-unit-wrap">
+              <input id="sim-fixed" type="number" class="sim-num-input" data-sim-field="fixed" value="300" />
+              <span class="unit-tag">만 원</span>
+            </div>
+          </div>
+          <div class="input-box">
+            <label for="sim-var" style="color:var(--gold);">⚙️ 월 변동비 (원재료·배송·수수료)</label>
+            <div class="input-unit-wrap">
+              <input id="sim-var" type="number" class="sim-num-input" data-sim-field="variable" value="100" />
+              <span class="unit-tag">만 원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pnl-summary-strip">
+          <div>
+            <div class="pnl-col-lbl">③ 월 예상 매출</div>
+            <div id="out-norm-rev" class="pnl-col-val" style="color:#FFFFFF;">1,980만</div>
+          </div>
+          <div>
+            <div class="pnl-col-lbl">④ 월 총비용</div>
+            <div id="out-norm-cost" class="pnl-col-val" style="color:var(--gold);">400만</div>
+          </div>
+          <div>
+            <div class="pnl-col-lbl">⑤ 월 예상 순이익</div>
+            <div id="out-norm-profit" class="pnl-col-val" style="color:#34D399;">+1,580만</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENT 01 Crisis Trigger & Recalculation -->
+      <section class="glass-card crimson-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">7~8. 당일 공개 30점 위기 대응</h2>
+          <div class="drop-selector">
+            <button type="button" class="drop-btn" data-drop="30">30%↓</button>
+            <button type="button" class="drop-btn active" data-drop="50">50%↓</button>
+            <button type="button" class="drop-btn" data-drop="70">70%↓</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-crisis-trigger" class="btn-crisis-trigger" data-action="toggle-crisis">
+          🚨 EVENT 01 발동! (예상 판매량 50% 감소 시뮬레이션)
+        </button>
+
+        <div id="crisis-result-box" class="crisis-result-box">
+          <div class="golden-rules-alert">
+            <div style="font-size:11px; color:#FDA4AF; letter-spacing:0.04em;">⚠️ 절대 암기 · 2가지 경고 조건</div>
+            <div>• 경고 조건 1: 월 고정비는 <span style="text-decoration:underline; color:#FFFFFF;">100% 그대로 유지</span>됩니다.</div>
+            <div>• 경고 조건 2: 월 변동비는 판매량 비례(<span id="crisis-drop-label" style="text-decoration:underline; color:#FFFFFF;">50%</span>) 감소합니다.</div>
+          </div>
+
+          <div class="crisis-math-card">
+            <div style="font-weight:900; color:var(--cyan); border-bottom:1px solid var(--border-subtle); padding-bottom:6px;">
+              📐 시험장 3단계 재무 재계산 답안
+            </div>
+            <div class="math-row">
+              <span style="color:var(--text-sub);">① 감소한 월 매출 (<span id="crisis-rem-pct">50%</span>)</span>
+              <strong id="out-crisis-rev" style="font-size:14px;">990만 원</strong>
+            </div>
+            <div class="math-row">
+              <span style="color:var(--text-sub);">② 변경된 월 비용 (고정유지+변동비례)</span>
+              <strong id="out-crisis-cost" style="font-size:14px;">350만 원</strong>
+            </div>
+            <div id="out-crisis-cost-sub" style="font-size:11px; color:var(--text-muted); text-align:right; margin-top:-4px;">
+              고정비 300만(100%) + 변동비 50만(50%)
+            </div>
+            <div class="math-row" style="border-top:1px dashed var(--border-subtle); padding-top:8px;">
+              <span style="font-weight:900;">③ 변경된 월 이익(손실)</span>
+              <strong id="out-crisis-profit" style="font-size:15px; color:#34D399;">+640만 원 흑자</strong>
+            </div>
+
+            <div id="survival-banner" class="survival-banner safe">
+              ④ 위기 생존 기간: 흑자 유지로 영구 생존! (예비자금 3,000만 원 보존)
+            </div>
+          </div>
+
+          <div style="font-size:12.5px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            🛡️ 4대 대응전략 레버 체크 (답안지 선택 조합)
+          </div>
+          <div id="crisis-levers-mount" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         TAB 3: ⚡ 실전 퀴즈 (20문항 CBT)
+         =================================================================== -->
+    <main id="panel-quiz" class="tab-panel">
+      <section class="glass-card" style="padding:12px 14px;">
+        <div class="cbt-toolbar">
+          <span id="cbt-counter-text" style="font-size:13px; font-weight:900; color:#FFFFFF; font-variant-numeric:tabular-nums;">
+            문항 1 / 20
+          </span>
+          <div class="cbt-tool-group">
+            <button type="button" id="btn-cbt-shuffle" class="cbt-mini-btn" data-action="cbt-shuffle">🔀 셔플</button>
+            <button type="button" id="btn-cbt-auto" class="cbt-mini-btn active-cyan" data-action="cbt-auto">⚡ 자동넘김 ON</button>
+            <button type="button" id="btn-cbt-wrong" class="cbt-mini-btn" data-action="cbt-wrong">오답만 (0)</button>
+            <button type="button" class="cbt-mini-btn" data-action="cbt-reset">초기화</button>
+          </div>
+        </div>
+        <div class="cbt-progress-track">
+          <div id="cbt-progress-fill" class="cbt-progress-fill" style="width:5%;"></div>
+        </div>
+      </section>
+
+      <div id="cbt-question-mount"></div>
+
+      <div class="cbt-nav-footer">
+        <button type="button" class="btn-nav-prev" data-action="cbt-prev">← 이전 문항</button>
+        <button type="button" class="btn-nav-next" data-action="cbt-next">다음 문항 →</button>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB 4: 🏆 100점 실전 답안지
+         =================================================================== -->
+    <main id="panel-ans" class="tab-panel">
+      <!-- 60-Second Blank Paper Recall Checklist -->
+      <section class="glass-card gold-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">⏱️ 시험 직전 60초 백지 복원 체크리스트</h2>
+          <span id="checklist-score-pill" class="pill pill-gold">0 / 100점</span>
+        </div>
+        <p style="margin:0 0 10px 0; font-size:12px; color:var(--text-muted);">
+          백지에 안 보고 쓸 수 있는 항목을 탭해 체크하세요. (총 100점 만점 기준)
+        </p>
+        <div id="blank-checklist-mount" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <button type="button" class="cbt-mini-btn" data-action="checklist-reset" style="margin-top:10px; width:100%; padding:9px;">
+          체크리스트 초기화
+        </button>
+      </section>
+
+      <!-- 100-Point Handwritten Model Answer: 자취렌트 -->
+      <section class="glass-card cyan-glow">
+        <div class="section-header-row">
+          <h2 class="section-title">🏆 100점 만점 답안 예시: 자취렌트</h2>
+          <span class="pill pill-cyan">목차 1~8번</span>
+        </div>
+        <p style="margin:0 0 12px 0; font-size:12px; color:var(--text-sub);">
+          대학가 원룸촌 단기 거주 대학생·사회초년생 대상 소형 가전·가구 단기 렌탈 및 리퍼 재판매 서비스
+        </p>
+        <div id="model-answer-mount" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- Side-by-side Sub Case: NIGHT FIT -->
+      <section class="glass-card">
+        <div class="section-header-row">
+          <h2 class="section-title">🏋️ 수업 슬라이드 비교 사례: NIGHT FIT</h2>
+          <span class="pill pill-gold">24시 무인헬스</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--text-sub); display:flex; flex-direction:column; gap:6px; line-height:1.55;">
+          <div>• <strong style="color:#FFFFFF;">아이템/서비스:</strong> 24시간 무인 헬스장 (시간제 이용권 및 월 회원권)</div>
+          <div>• <strong style="color:#FFFFFF;">고객(Who) / 문제(Pain):</strong> 야간·교대근무자 / 기존 헬스장 운영시간과 근무시간 불일치</div>
+          <div>• <strong style="color:#FFFFFF;">경쟁(Alternative) / 차별화(Why Us):</strong> 일반 헬스장·홈트 대비 24시간 무인 운영 및 시간제 결제</div>
+          <div>• <strong style="color:#FFFFFF;">고객 확보(How):</strong> 인근 기업 제휴 및 무료 체험권 제공</div>
+          <div>• <strong style="color:#FFFFFF;">1억 원 자금 배분:</strong> 보증금 2,000 + 인테리어 1,500 + 운동장비 3,000 + 소모품 300 + 무인시스템 700 + 마케팅 500 + <span class="kw-gold">예비 운영자금 2,000만 원</span> (인건비 0원) = 1억 원</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. SAFE STORAGE WRAPPER (NO CRASH IN PRIVATE/SANDBOX BROWSERS)
+         =================================================================== */
+      const STORAGE_KEY = "venture_master_vercel_v1";
+      const memoryFallback = {};
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (err) {
+          console.warn("localStorage read fallback:", err);
+        }
+        return memoryFallback[STORAGE_KEY] || null;
+      }
+
+      function safeWriteStorage(payload) {
+        memoryFallback[STORAGE_KEY] = payload;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn("localStorage write fallback:", err);
+        }
+      }
+
+      /* ===================================================================
+         2. EDUCATIONAL DATASETS
+         =================================================================== */
+      const TOC_ITEMS = [
+        {
+          num: 1,
+          title: "창업아이템 및 사업개요",
+          pts: 10,
+          crisis: false,
+          core: "회사명 · 창업아이템 · 판매 제품/서비스 · 객관적 선택 이유",
+          tip: "단순 호기심 금지! 뉴스·통계(예: 1인 가구 35% 돌파, 야간 교대근무 증가) 등 객관적 시장 근거를 반드시 명시."
+        },
+        {
+          num: 2,
+          title: "고객 및 시장 분석",
+          pts: 15,
+          crisis: false,
+          core: "핵심 타깃(Who) · 불편함(Pain) · 직접/간접 경쟁사(Alternative)",
+          tip: "모든 사람이 고객일 수 없다! 가장 먼저 지갑을 열 타깃을 좁히고 직접 경쟁사 + 간접 대체재(홈트, 당근 직거래 등)까지 분석."
+        },
+        {
+          num: 3,
+          title: "차별화 및 마케팅 전략",
+          pts: 15,
+          crisis: false,
+          core: "차별화(Why Us) · 첫 고객 확보(How) 프로모션 및 관계 유지 채널",
+          tip: "경쟁사 한계를 깨는 무기(Why Us) + 초기 유입 프로모션(체험권·첫 달 50% 할인·제휴) + 재방문/SNS 후기 유지 채널 제시."
+        },
+        {
+          num: 4,
+          title: "비즈니스모델 및 수익구조",
+          pts: 10,
+          crisis: false,
+          core: "어디서 어떻게 돈을 버는가 (단건·구독·렌탈+리퍼 이중수익 등)",
+          tip: "월 정기 구독 렌탈료(1차) + 퇴실 수거 가전 살균·정비 후 리퍼 재판매(2차)처럼 명확한 수익 창출 파이프라인 설계."
+        },
+        {
+          num: 5,
+          title: "창업자금 1억 원 활용 계획",
+          pts: 10,
+          crisis: false,
+          core: "8대 항목 배분(합계 ≤ 1억) · 예비 운영자금 확보 · 비용 절감 근거",
+          tip: "보증금·인테리어·장비/시스템·초기상품·인건비·준비금·마케팅·예비운영자금 배분. 불필요 항목 0원 가능, 예비운영자금 필수!"
+        },
+        {
+          num: 6,
+          title: "예상매출 / 비용 / 이익",
+          pts: 10,
+          crisis: false,
+          core: "객단가 × 월 결제건수 산출 근거 · 고정비 vs 변동비 구분 · 월 순이익",
+          tip: "'매출은 희망사항이 아니다!' 1일 고객×영업일수 등 산출 근거와 함께 고정비(임대·고정인건비) vs 변동비(재료·배송·수수료) 분리."
+        },
+        {
+          num: 7,
+          title: "시장변화 및 위기 대응",
+          pts: 20,
+          crisis: true,
+          core: "돌발 판매량 감소 시 매출·고정비(유지)·변동비(비례)·이익 재계산 + 4대 전략",
+          tip: "배점 최고(20점)! ① 고정비 100% 유지, ② 변동비 비례 감소로 재계산 후 [①운영비 절감 ②신규고객 ③판매방식 ④상품구성 변경] 제시."
+        },
+        {
+          num: 8,
+          title: "사업타당성 및 투자 설득",
+          pts: 10,
+          crisis: true,
+          core: "위기 시 최소 1년(12개월) 생존 가능성 입증 및 투자 설득 논리",
+          tip: "적자 전환 시 '보유 예비 운영자금 ÷ 월 적자 ≥ 12개월'을 숫자로 증명하여, 전략이 효과를 낼 때까지 1년 이상 버틸 수 있음을 설득."
+        }
+      ];
+
+      const CAPITAL_ITEMS = [
+        { key: "deposit", label: "① 보증금·사업장" },
+        { key: "interior", label: "② 인테리어·시설" },
+        { key: "equip", label: "③ 장비·시스템" },
+        { key: "goods", label: "④ 초기상품·재료" },
+        { key: "labor", label: "⑤ 인건비" },
+        { key: "prep", label: "⑥ 준비금(인허가)" },
+        { key: "mkt", label: "⑦ 마케팅·홍보" },
+        { key: "reserve", label: "⑧ 예비 운영자금" }
+      ];
+
+      const PRESETS = {
+        jachwi: {
+          cap: { deposit: 1000, interior: 0, equip: 1500, goods: 2500, labor: 800, prep: 0, mkt: 1200, reserve: 3000 },
+          price: 6,
+          qty: 330,
+          fixed: 300,
+          variable: 100
+        },
+        nightfit: {
+          cap: { deposit: 2000, interior: 1500, equip: 3000, goods: 300, labor: 0, prep: 0, mkt: 500, reserve: 2000 },
+          price: 5,
+          qty: 300,
+          fixed: 350,
+          variable: 150
+        },
+        custom: {
+          cap: { deposit: 1500, interior: 1000, equip: 2000, goods: 1000, labor: 500, prep: 200, mkt: 800, reserve: 3000 },
+          price: 3,
+          qty: 400,
+          fixed: 450,
+          variable: 350
+        }
+      };
+
+      const CRISIS_LEVERS = [
+        {
+          id: "lv1",
+          title: "① 운영비 절감 (손익분기점 BEP 하향)",
+          desc: "임대료 재협상, 보조 인건비·운영시간 단축, 불필요 마케팅·소모품 지출 효율화"
+        },
+        {
+          id: "lv2",
+          title: "② 새로운 고객 확보 (결제 건수 Q 회복)",
+          desc: "인근 기업·학교·산업단지 B2B 제휴, 타깃 연령·시간대 확장, 지인 추천 리워드"
+        },
+        {
+          id: "lv3",
+          title: "③ 판매방식 변경 (안정적 현금흐름 락인)",
+          desc: "단건 판매 → 정기 구독제·패키지권·초단기 요금제 전환, 비대면/배달 채널 확대"
+        },
+        {
+          id: "lv4",
+          title: "④ 상품 구성 변경 (객단가 P · 마진율 상승)",
+          desc: "저마진 상품 축소, 고마진 결합 패키지(번들)·리퍼/부가서비스 출시"
+        }
+      ];
+
+      const CBT_QUESTIONS = [
+        {
+          id: 1,
+          tag: "배점 구조",
+          q: "기말고사 8대 평가항목 중 배점이 가장 높은 항목(20점)과 당일 공개 변별력 구간(총 30점)은?",
+          opts: [
+            "고객 및 시장 분석(20점) / 목차 1~2번",
+            "시장변화 및 위기 대응(20점) / 목차 7~8번",
+            "창업자금 1억 원 활용 계획(20점) / 목차 5~6번",
+            "차별화 및 마케팅 전략(20점) / 목차 3~4번"
+          ],
+          ans: 1,
+          exp: "목차 1~6번은 사전 준비 가능(70점), 당일 공개되는 목차 7번(시장변화 및 위기 대응 20점) + 8번(사업타당성 및 투자 설득 10점)이 30점 변별력 구간입니다."
+        },
+        {
+          id: 2,
+          tag: "GAME RULES",
+          q: "오늘의 창업 조건(GAME RULES)의 '초기 창업자금, 준비기간, 운영 목표' 조합으로 옳은 것은?",
+          opts: [
+            "1억 원 / 3개월 / 최소 1년 생존",
+            "5천만 원 / 6개월 / 최소 2년 생존",
+            "1억 원 / 1개월 / 최소 6개월 생존",
+            "2억 원 / 3개월 / 최소 1년 생존"
+          ],
+          ans: 0,
+          exp: "GAME RULES 3대 핵심 숫자: 초기 창업자금 1억 원, 창업 준비기간 3개월, 사업 운영 목표 최소 1년 생존!"
+        },
+        {
+          id: 3,
+          tag: "GAME RULES 함정",
+          q: "기말고사 창업사업계획서 작성 규칙에 대한 설명으로 틀린 것은?",
+          opts: [
+            "추가 투자 유치나 대출은 불가능하다.",
+            "초기 창업자금 1억 원은 반드시 0원까지 전액 사용해야 감점을 피한다.",
+            "기말고사는 팀별이 아닌 개인별 수기 작성으로 평가한다.",
+            "사전 작성자료(출력물·메모지·전자기기) 반입은 전면 불가하다."
+          ],
+          ans: 1,
+          exp: "창업자금 1억 원은 모두 사용할 필요가 없으며, 남은 현금은 위기 방어용 예비 운영자금으로 활용할 수 있습니다 ('돈을 남기는 것도 경영전략이다')."
+        },
+        {
+          id: 4,
+          tag: "교수님 채점 기준",
+          q: "교수님이 강조한 감점 방지 원칙 중 '실제 상권 보증금 시세와 약간 다를 때'의 채점 기준은?",
+          opts: [
+            "실제 시세와 10% 이상 차이나면 즉시 감점한다.",
+            "1억 원 초과 금지, 고정비·변동비 구분, 돌발 재계산의 '논리적 일관성'을 평가한다.",
+            "보증금은 무조건 2,000만 원 이상으로 적어야 인정된다.",
+            "부동산 등기부등본 수치를 외워 적어야 한다."
+          ],
+          ans: 1,
+          exp: "현실 시세와 100% 일치하지 않아도 감점하지 않으며, 1억 원 초과 금지·고정비/변동비 구분·돌발 재계산의 논리적 일관성을 엄격히 평가합니다."
+        },
+        {
+          id: 5,
+          tag: "MISSION 02 순서",
+          q: "MISSION 02 '고객이 우리를 선택할 이유' 5단계 프레임워크의 정확한 순서는?",
+          opts: [
+            "Who(고객) → Pain(문제) → Alternative(경쟁) → Why Us(차별화) → How(확보)",
+            "Why Us(차별화) → Who(고객) → How(확보) → Pain(문제) → Alternative(경쟁)",
+            "Pain(문제) → Alternative(경쟁) → Who(고객) → How(확보) → Why Us(차별화)",
+            "Who(고객) → Alternative(경쟁) → Pain(문제) → How(확보) → Why Us(차별화)"
+          ],
+          ans: 0,
+          exp: "고객(Who) → 문제(Pain) → 경쟁(Alternative) → 차별화(Why Us) → 확보(How) 순서로 목차 2번(15점)과 3번(15점)을 작성합니다."
+        },
+        {
+          id: 6,
+          tag: "경쟁사 분석",
+          q: "'자취렌트' 사례에서 당근마켓 개인 직거래나, 'NIGHT FIT' 사례에서 홈트레이닝은 무엇에 해당하는가?",
+          opts: [
+            "직접 경쟁사",
+            "간접 경쟁사 (대체재, Alternative)",
+            "B2B 제휴 기업",
+            "고정비 절감 수단"
+          ],
+          ans: 1,
+          exp: "동종 서비스(대형 렌탈사, 일반 헬스장)는 직접 경쟁사이며, 고객이 현재 문제를 해결하려 대신 쓰는 수단(당근 직거래, 홈트)은 간접 경쟁(대체재)입니다."
+        },
+        {
+          id: 7,
+          tag: "고정비 vs 변동비",
+          q: "다음 중 판매량(결제 건수)과 관계없이 매월 동일하게 발생하는 '고정비(Fixed Cost)'는?",
+          opts: [
+            "택배 포장비 및 배송비",
+            "카드 결제 수수료",
+            "창고 월 임대료 및 고정 인건비",
+            "음료 원재료 및 1회용 살균 소모품 매입비"
+          ],
+          ans: 2,
+          exp: "임대료, 고정 인건비, 보험료, 시스템 월 유지비는 판매량이 0건이어도 매달 나가는 고정비이며, 배송비·원재료비·결제수수료는 변동비입니다."
+        },
+        {
+          id: 8,
+          tag: "EVENT 01 공식",
+          q: "EVENT 01(예상 판매량 50% 감소) 발동 시 반드시 지켜야 할 2가지 재계산 규칙은?",
+          opts: [
+            "고정비 50% 감소 / 변동비 50% 감소",
+            "고정비 100% 그대로 유지 / 변동비 50% 감소",
+            "고정비 100% 그대로 유지 / 변동비 100% 그대로 유지",
+            "고정비 50% 감소 / 변동비 100% 그대로 유지"
+          ],
+          ans: 1,
+          exp: "경고 조건 1: 월 고정비는 그대로 유지(100%) / 경고 조건 2: 판매량에 비례하는 변동비는 절반(50%)으로 감소!"
+        },
+        {
+          id: 9,
+          tag: "EVENT 01 계산 1",
+          q: "평소 월 매출 1,000만 원, 고정비 400만 원, 변동비 200만 원인 회사가 '판매량 50% 감소' 위기를 맞았다. 변경된 월 이익(손실)은?",
+          opts: [
+            "0원 (손익분기점)",
+            "-100만 원 적자",
+            "+100만 원 흑자",
+            "-200만 원 적자"
+          ],
+          ans: 0,
+          exp: "감소 매출 = 500만 원 / 변경 비용 = 고정비 400만(유지) + 변동비 100만(절반) = 500만 원 / 변경 이익 = 500 - 500 = 0원!"
+        },
+        {
+          id: 10,
+          tag: "EVENT 01 계산 2",
+          q: "평소 월 매출 1,200만 원, 고정비 500만 원, 변동비 400만 원인 회사가 '판매량 50% 감소' 위기를 맞았다. 변경된 월 순이익(손실)은?",
+          opts: [
+            "-100만 원 적자",
+            "-300만 원 적자",
+            "+150만 원 흑자",
+            "-200만 원 적자"
+          ],
+          ans: 0,
+          exp: "감소 매출 = 600만 원 / 변경 비용 = 고정비 500만 + 변동비 200만(400의 절반) = 700만 원 / 변경 이익 = 600 - 700 = -100만 원 적자!"
+        },
+        {
+          id: 11,
+          tag: "생존 기간 입증",
+          q: "적자 전환 시 목차 8번(사업타당성 및 투자 설득)에서 '최소 1년 생존 가능성'을 입증하는 공식은?",
+          opts: [
+            "보유 예비 운영자금 ÷ 월 적자(순손실) 금액 ≥ 12개월",
+            "총 보증금 ÷ 월 고정비 ≥ 12개월",
+            "월 예상 매출 ÷ 월 변동비 ≥ 12개월",
+            "초기 창업자금 1억 원 ÷ 월 매출 ≥ 12개월"
+          ],
+          ans: 0,
+          exp: "보유 예비 운영자금이 월 적자 금액의 12배 이상임을 숫자로 제시하면, 대응전략이 효과를 낼 때까지 최소 1년 이상 버틸 수 있음을 입증합니다."
+        },
+        {
+          id: 12,
+          tag: "4대 대응 레버",
+          q: "4대 대응전략 레버 중 '단건 판매 → 정기 구독제·패키지권 전환, 초단기 요금제 신설, 비대면 채널 확대'는?",
+          opts: [
+            "① 운영비 절감",
+            "② 새로운 고객 확보",
+            "③ 판매방식 변경",
+            "④ 상품 구성 변경"
+          ],
+          ans: 2,
+          exp: "결제·유통 구조를 구독·패키지·비대면 채널로 전환하는 것은 '③ 판매방식 변경'이며, 결합 상품(번들) 출시는 '④ 상품 구성 변경'입니다."
+        },
+        {
+          id: 13,
+          tag: "자취렌트 핵심",
+          q: "100점 예시 '자취렌트'가 초기 인테리어 비용을 0원으로 절감할 수 있었던 운영 방식은?",
+          opts: [
+            "대학교 강의실 무단 사용",
+            "오프라인 매장 대신 소형 공유창고 기반 배송·수거형 운영",
+            "고객 집에서 직접 제조",
+            "무인 키오스크 10대 설치"
+          ],
+          ans: 1,
+          exp: "소형 공유창고(보증금 1,000만 원) 기반 운영으로 인테리어 0원을 달성하고 예비 운영자금 3,000만 원을 확보했습니다."
+        },
+        {
+          id: 14,
+          tag: "자취렌트 BM",
+          q: "'자취렌트'의 비즈니스모델(목차 4번)이 가진 이중 수익 구조는?",
+          opts: [
+            "광고 수익 + 게임 아이템 판매",
+            "월 단위 패키지 구독 렌탈료(1차) + 퇴실 수거 가전 살균·정비 후 리퍼 재판매(2차)",
+            "가맹비 수익 + 부동산 중개 수수료",
+            "시간제 헬스장 이용권 + 단백질 음료 자판기"
+          ],
+          ans: 1,
+          exp: "1차 월 패키지 구독 렌탈료 + 2차 퇴실 수거 가전 살균·정비 후 리퍼 상품 재판매의 이중 수익 구조입니다."
+        },
+        {
+          id: 15,
+          tag: "자취렌트 수치",
+          q: "'자취렌트'의 평소 월 예상 매출과 판매량 50% 감소 시 변경된 월 이익은 각각 얼마인가?",
+          opts: [
+            "평소 매출 1,980만 원 / 위기 시 +640만 원 흑자 유지",
+            "평소 매출 1,500만 원 / 위기 시 -200만 원 적자",
+            "평소 매출 2,000만 원 / 위기 시 +100만 원 흑자",
+            "평소 매출 1,200만 원 / 위기 시 -300만 원 적자"
+          ],
+          ans: 0,
+          exp: "평소 매출 6만×330건 = 1,980만 원(고정 300+변동 100). 판매량 50% 감소 시 매출 990만 - 비용 350만(300+50) = +640만 원 흑자 유지!"
+        },
+        {
+          id: 16,
+          tag: "NIGHT FIT 사례",
+          q: "수업 슬라이드 'NIGHT FIT(24시간 무인 헬스장)'의 핵심 타깃 고객(Who)과 차별화(Why Us)는?",
+          opts: [
+            "주부·시니어 / 1:1 전담 트레이너 상주",
+            "야간·교대근무자 / 24시간 무인 운영 및 시간제 결제",
+            "초등학생 / 방과 후 돌봄 서비스",
+            "전문 보디빌더 / 해외 직구 보충제 판매"
+          ],
+          ans: 1,
+          exp: "NIGHT FIT은 기존 헬스장과 근무시간이 맞지 않는 야간·교대근무자를 타깃으로 24시간 이용 및 시간제 결제를 차별화로 내세웠습니다."
+        },
+        {
+          id: 17,
+          tag: "자금 배분 점검",
+          q: "MISSION 03 자금 배분 3대 체크리스트에 포함되지 않는 질문은?",
+          opts: [
+            "반드시 필요한 지출인가?",
+            "줄일 수 있는 비용은 없는가?",
+            "매출이 없어도 일정 기간 운영할 수 있는가?(예비 운영자금)",
+            "은행 대출 한도를 최대로 끌어썼는가?"
+          ],
+          ans: 3,
+          exp: "추가 투자 및 대출은 불가능하며, ① 필수 지출 여부, ② 비용 절감 가능성, ③ 무매출 버티기 기간(예비 운영자금) 3가지를 점검해야 합니다."
+        },
+        {
+          id: 18,
+          tag: "MISSION 04 원칙",
+          q: "MISSION 04(매출과 수익구조 설계)에서 강조하는 핵심 문장은?",
+          opts: [
+            "매출은 희망사항이 아니다. 반드시 계산 근거가 있어야 한다.",
+            "초기 적자는 신경 쓰지 말고 매출 목표를 크게 잡아라.",
+            "고정비와 변동비는 합쳐서 한 줄로 적는 것이 좋다.",
+            "객단가는 경쟁사보다 무조건 비싸게 책정하라."
+          ],
+          ans: 0,
+          exp: "'매출은 희망사항이 아니다. 반드시 계산 근거가 있어야 한다.' 객단가(P)와 월 결제 건수(1일 고객×영업일수 등)의 산출 논리를 적어야 합니다."
+        },
+        {
+          id: 19,
+          tag: "배점 암기",
+          q: "다음 중 배점이 '15점'인 평가항목 두 가지는 무엇인가?",
+          opts: [
+            "창업아이템 및 사업개요(1번), 비즈니스모델(4번)",
+            "고객 및 시장 분석(2번), 차별화 및 마케팅 전략(3번)",
+            "창업자금 1억 원 활용(5번), 예상매출/비용/이익(6번)",
+            "시장변화 및 위기 대응(7번), 사업타당성(8번)"
+          ],
+          ans: 1,
+          exp: "배점 구조: 10(1번) - 15(2번) - 15(3번) - 10(4번) - 10(5번) - 10(6번) - 20(7번) - 10(8번) = 총 100점!"
+        },
+        {
+          id: 20,
+          tag: "4대 대응 레버",
+          q: "위기 상황에서 '저마진 상품을 축소하고 고마진 결합 패키지(번들)나 리퍼 부가서비스를 출시'하는 전략은?",
+          opts: [
+            "① 운영비 절감",
+            "② 새로운 고객 확보",
+            "③ 판매방식 변경",
+            "④ 상품 구성 변경"
+          ],
+          ans: 3,
+          exp: "상품 구성을 재편해 평균 결제금액(객단가 P)과 매출 총이익률을 높이는 전략은 '④ 상품 구성 변경'입니다."
+        }
+      ];
+
+      const MODEL_ANSWERS = [
+        {
+          num: 1,
+          title: "1. 창업아이템 및 사업개요 (10점)",
+          crisis: false,
+          html: "• <strong>회사명:</strong> <span class='kw-cyan'>자취렌트</span><br/>• <strong>창업아이템:</strong> 대학가 원룸촌 단기 거주 대학생·사회초년생 대상 소형 가전·가구 단기 렌탈 및 리퍼 재판매 서비스<br/>• <strong>선택 이유:</strong> <span class='kw-gold'>통계청 1인 가구 비중 35% 돌파</span> 및 대학생 계절학기·인턴·자격증 준비 등 3~6개월 단기 거주 수요 증가에 따른 새 가전 구매·폐기 부담 해소."
+        },
+        {
+          num: 2,
+          title: "2. 고객 및 시장 분석 (15점)",
+          crisis: false,
+          html: "• <strong>주요 고객(Who):</strong> 기숙사 미선발 및 3~6개월 단기 거주 대학생·사회초년생<br/>• <strong>불편함(Pain):</strong> 단기 거주 시 새 가전 초기 구매 목돈 부담 및 퇴실 시 중고 처분·폐기 비용 발생<br/>• <strong>경쟁사(Alternative):</strong> <span class='kw-cyan'>직접 경쟁</span>(대형 가전사 18~24개월 장기 렌탈), <span class='kw-cyan'>간접 경쟁</span>(당근마켓 개인 직거래 — 배송·위생 불확실)."
+        },
+        {
+          num: 3,
+          title: "3. 차별화 및 마케팅 전략 (15점)",
+          crisis: false,
+          html: "• <strong>차별화(Why Us):</strong> <span class='kw-gold'>위약금 없는 6개월 단기 계약 + 전문 고온 살균 세척 + 입·퇴실 무료 수거·배송</span><br/>• <strong>고객 확보(How):</strong> 대학 커뮤니티(에브리타임)·원룸촌 부동산 제휴를 통한 첫 달 렌탈료 50% 할인 및 인스타 릴스·유튜브 숏폼 후기 이벤트."
+        },
+        {
+          num: 4,
+          title: "4. 비즈니스모델 및 수익구조 (10점)",
+          crisis: false,
+          html: "① <span class='kw-cyan'>월 단위 패키지 구독 렌탈료(1차 수익)</span> + ② <span class='kw-gold'>퇴실 수거 가전을 살균·정비하여 리퍼 상품으로 재판매(2차 이중 수익)</span>."
+        },
+        {
+          num: 5,
+          title: "5. 창업자금 1억 원 활용 계획 (10점)",
+          crisis: false,
+          html: "보증금(소형 공유창고) 1,000만 원 + <span class='kw-cyan'>인테리어 0원(창고형 운영으로 절감)</span> + 장비·화물차 리스/살균기 1,500만 원 + 초기 중고 가전 매입(100세트) 2,500만 원 + 단기 보조 인건비 800만 원 + 홍보마케팅 1,200만 원 + <span class='kw-gold'>예비 운영자금 3,000만 원</span> = <strong>총 10,000만 원(1억 원)</strong>."
+        },
+        {
+          num: 6,
+          title: "6. 예상매출 / 비용 / 이익 (10점)",
+          crisis: false,
+          html: "• <strong>월 예상 매출:</strong> 평균 결제금액(월 패키지 구독료) 6만 원 × 월 예상 결제 건수 330건(100세트 가동률 및 회전 기준) = <span class='kw-cyan'>1,980만 원</span><br/>• <strong>월 예상 비용:</strong> <span class='kw-cyan'>고정비 300만 원</span>(창고 월세·차량 리스·관리비) + <span class='kw-gold'>변동비 100만 원</span>(살균 소모품·배송비) = 400만 원<br/>• <strong>월 예상 순이익:</strong> 1,980만 - 400만 = <span class='kw-emerald'>1,580만 원</span>."
+        },
+        {
+          num: 7,
+          title: "7. 시장변화 및 위기 대응 (20점 — 판매량 50% 감소 시)",
+          crisis: true,
+          html: "① <strong>감소한 월 매출:</strong> 1,980만 원 × 50% = <span class='kw-crimson'>990만 원</span><br/>② <strong>변경 월 비용:</strong> <span class='kw-cyan'>고정비 300만 원(100% 유지)</span> + <span class='kw-gold'>변동비 50만 원(절반 감소)</span> = 350만 원<br/>③ <strong>변경 월 이익:</strong> 990만 - 350만 = <span class='kw-emerald'>640만 원 흑자 유지</span> (적자 시에도 예비자금 3,000만 원으로 1년 이상 생존 가능)<br/>④ <strong>4대 대응전략:</strong> 보조 인건비 축소(<span class='kw-crimson'>운영비 절감</span>), 인근 산업단지 사회초년생 제휴(<span class='kw-gold'>신규 고객 확보</span>), 1~3개월 초단기 출장자 요금제 신설(<span class='kw-cyan'>판매방식 변경</span>), 1인 필수 가전+침구 결합 패키지 출시(<span class='kw-emerald'>상품 구성 변경</span>)."
+        },
+        {
+          num: 8,
+          title: "8. 사업타당성 및 투자 설득 (10점)",
+          crisis: true,
+          html: "초기 인테리어 비용을 0원으로 줄이고 <span class='kw-gold'>3,000만 원의 예비 운영자금</span>을 확보하여 고정비 부담이 낮으므로, 판매량이 절반으로 급감하는 최악의 시나리오에서도 <span class='kw-emerald'>최소 1년 이상 안정적 생존 및 흑자 유지</span>가 가능한 고효율 비즈니스 모델임."
+        }
+      ];
+
+      const CHECKLIST_ITEMS = [
+        { id: "c1", pts: 10, label: "1. 사업개요(10점): 회사명·아이템·서비스 + 통계/시장 근거" },
+        { id: "c2", pts: 15, label: "2. 고객/시장(15점): 타깃(Who)·불편(Pain)·직접/간접 경쟁(Alternative)" },
+        { id: "c3", pts: 15, label: "3. 차별화/마케팅(15점): 무기(Why Us)·첫 고객(How)·유지 채널" },
+        { id: "c4", pts: 10, label: "4. 수익구조(10점): 구독·단건·리퍼 재판매 등 돈 버는 구조" },
+        { id: "c5", pts: 10, label: "5. 자금 1억 배분(10점): 8대 항목 ≤ 1억 + 예비 운영자금 확보" },
+        { id: "c6", pts: 10, label: "6. 매출/비용/이익(10점): 객단가×건수 근거 + 고정비/변동비 구분" },
+        { id: "c7", pts: 20, label: "7. 위기 대응(20점): 고정비 유지·변동비 비례 재계산 + 4대 전략" },
+        { id: "c8", pts: 10, label: "8. 사업타당성(10점): 예비자금 ÷ 월 적자 ≥ 12개월 생존 입증" }
+      ];
+
+      /* ===================================================================
+         3. APPLICATION STATE
+         =================================================================== */
+      const state = {
+        activeTab: "map",
+        recallMode: false,
+        simPreset: "jachwi",
+        cap: { ...PRESETS.jachwi.cap },
+        dropPct: 50,
+        crisisOpen: false,
+        checkedLevers: {},
+        cbtOrder: CBT_QUESTIONS.map((q) => q.id),
+        cbtCursor: 0,
+        cbtAutoNext: true,
+        cbtWrongOnly: false,
+        cbtAnswers: {},
+        cbtWrongIds: [],
+        checklistDone: {}
+      };
+
+      let autoAdvanceTimer = null;
+
+      function persistState() {
+        safeWriteStorage({
+          cbtAnswers: state.cbtAnswers,
+          cbtWrongIds: state.cbtWrongIds,
+          checklistDone: state.checklistDone,
+          cbtAutoNext: state.cbtAutoNext
+        });
+        updateMasteryBadge();
+      }
+
+      function hydrateState() {
+        const saved = safeReadStorage();
+        if (!saved || typeof saved !== "object") return;
+        if (saved.cbtAnswers && typeof saved.cbtAnswers === "object") state.cbtAnswers = saved.cbtAnswers;
+        if (Array.isArray(saved.cbtWrongIds)) state.cbtWrongIds = saved.cbtWrongIds;
+        if (saved.checklistDone && typeof saved.checklistDone === "object") state.checklistDone = saved.checklistDone;
+        if (typeof saved.cbtAutoNext === "boolean") state.cbtAutoNext = saved.cbtAutoNext;
+      }
+
+      function updateMasteryBadge() {
+        const solvedCorrect = Object.keys(state.cbtAnswers).filter((idStr) => {
+          const qObj = CBT_QUESTIONS.find((q) => q.id === Number(idStr));
+          return qObj && state.cbtAnswers[idStr] === qObj.ans;
+        }).length;
+        const pct = Math.round((solvedCorrect / CBT_QUESTIONS.length) * 100);
+        const badge = document.getElementById("mastery-badge");
+        if (badge) badge.textContent = "숙련도 " + pct + "%";
+      }
+
+      /* ===================================================================
+         4. RENDERERS
+         =================================================================== */
+      function renderTocList() {
+        const mount = document.getElementById("toc-list-mount");
+        if (!mount) return;
+        mount.innerHTML = TOC_ITEMS.map((item) => {
+          const zoneClass = item.crisis ? "toc-item crisis-zone" : "toc-item";
+          const pillClass = item.crisis ? "pill pill-crimson" : "pill pill-gold";
+          const prepTag = item.crisis ? "당일 공개" : "사전 준비";
+          return (
+            '<article class="' + zoneClass + '">' +
+              '<div class="toc-top">' +
+                '<div class="toc-num-title">' +
+                  '<span class="toc-num-badge">' + item.num + "</span>" +
+                  "<span>" + item.title + "</span>" +
+                "</div>" +
+                '<span class="' + pillClass + '"><span class="recall-pill">' + prepTag + " · " + item.pts + "점</span></span>" +
+              "</div>" +
+              '<div class="toc-core">핵심: <span class="recall-pill" style="color:var(--cyan);">' + item.core + "</span></div>" +
+              '<div class="toc-tip">' + item.tip + "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderCapitalInputs() {
+        const mount = document.getElementById("cap-inputs-mount");
+        if (!mount) return;
+        mount.innerHTML = CAPITAL_ITEMS.map((f) => {
+          const isRes = f.key === "reserve";
+          return (
+            '<div class="input-box ' + (isRes ? "highlight-reserve" : "") + '">' +
+              '<label for="cap-' + f.key + '">' + f.label + "</label>" +
+              '<div class="input-unit-wrap">' +
+                '<input id="cap-' + f.key + '" type="number" class="sim-num-input" data-cap-key="' + f.key + '" value="' + state.cap[f.key] + '" />' +
+                '<span class="unit-tag">만</span>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderCrisisLevers() {
+        const mount = document.getElementById("crisis-levers-mount");
+        if (!mount) return;
+        mount.innerHTML = CRISIS_LEVERS.map((lv) => {
+          const isChecked = Boolean(state.checkedLevers[lv.id]);
+          return (
+            '<button type="button" class="lever-check-item ' + (isChecked ? "checked" : "") + '" data-lever-id="' + lv.id + '">' +
+              '<span class="lever-checkbox">' + (isChecked ? "✓" : "") + "</span>" +
+              "<div>" +
+                '<div style="font-size:12.5px; font-weight:900;">' + lv.title + "</div>" +
+                '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">' + lv.desc + "</div>" +
+              "</div>" +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      function fmtNum(val) {
+        return Math.round(val).toLocaleString("ko-KR");
+      }
+
+      function recalcSimulator() {
+        let used = 0;
+        CAPITAL_ITEMS.forEach((f) => {
+          used += Math.max(0, Number(state.cap[f.key]) || 0);
+        });
+        const unallocated = Math.max(0, 10000 - used);
+        const reserveVal = Math.max(0, Number(state.cap.reserve) || 0);
+        const totalSafety = reserveVal + unallocated;
+
+        const capTotalEl = document.getElementById("sim-cap-total");
+        const capBadgeEl = document.getElementById("sim-cap-badge");
+        const capBarEl = document.getElementById("sim-cap-bar");
+        const capLeftEl = document.getElementById("sim-cap-left");
+        const capResEl = document.getElementById("sim-cap-reserve");
+
+        if (capTotalEl) capTotalEl.textContent = fmtNum(used) + "만 원";
+        if (capLeftEl) capLeftEl.textContent = fmtNum(unallocated) + "만 원";
+        if (capResEl) capResEl.textContent = fmtNum(totalSafety) + "만 원";
+
+        if (used > 10000) {
+          if (capTotalEl) capTotalEl.style.color = "var(--crimson)";
+          if (capBadgeEl) {
+            capBadgeEl.className = "pill pill-crimson";
+            capBadgeEl.textContent = "⚠️ " + fmtNum(used - 10000) + "만 초과!";
+          }
+          if (capBarEl) {
+            capBarEl.classList.add("over");
+            capBarEl.style.width = "100%";
+          }
+        } else {
+          if (capTotalEl) capTotalEl.style.color = "var(--cyan)";
+          if (capBadgeEl) {
+            capBadgeEl.className = "pill pill-emerald";
+            capBadgeEl.textContent = "1억 한도 준수 ✓";
+          }
+          if (capBarEl) {
+            capBarEl.classList.remove("over");
+            capBarEl.style.width = Math.min(100, (used / 10000) * 100) + "%";
+          }
+        }
+
+        const price = Math.max(0, parseFloat(document.getElementById("sim-price").value) || 0);
+        const qty = Math.max(0, parseFloat(document.getElementById("sim-qty").value) || 0);
+        const fixed = Math.max(0, parseFloat(document.getElementById("sim-fixed").value) || 0);
+        const variable = Math.max(0, parseFloat(document.getElementById("sim-var").value) || 0);
+
+        const normRev = price * qty;
+        const normCost = fixed + variable;
+        const normProfit = normRev - normCost;
+
+        document.getElementById("out-norm-rev").textContent = fmtNum(normRev) + "만";
+        document.getElementById("out-norm-cost").textContent = fmtNum(normCost) + "만";
+        const normProfitEl = document.getElementById("out-norm-profit");
+        normProfitEl.textContent = (normProfit >= 0 ? "+" : "") + fmtNum(normProfit) + "만";
+        normProfitEl.style.color = normProfit >= 0 ? "#34D399" : "#FF758F";
+
+        const drop = state.dropPct;
+        const remRatio = (100 - drop) / 100;
+        const remPct = 100 - drop;
+
+        const crisisRev = normRev * remRatio;
+        const crisisVar = variable * remRatio;
+        const crisisCost = fixed + crisisVar;
+        const crisisProfit = crisisRev - crisisCost;
+
+        document.getElementById("crisis-drop-label").textContent = drop + "%";
+        document.getElementById("crisis-rem-pct").textContent = remPct + "% 잔존";
+        document.getElementById("out-crisis-rev").textContent = fmtNum(crisisRev) + "만 원";
+        document.getElementById("out-crisis-cost").textContent = fmtNum(crisisCost) + "만 원";
+        document.getElementById("out-crisis-cost-sub").textContent =
+          "고정비 " + fmtNum(fixed) + "만(100%) + 변동비 " + fmtNum(crisisVar) + "만(" + remPct + "%)";
+
+        const crisisProfitEl = document.getElementById("out-crisis-profit");
+        const survBanner = document.getElementById("survival-banner");
+
+        if (crisisProfit >= 0) {
+          crisisProfitEl.textContent = "+" + fmtNum(crisisProfit) + "만 원 흑자 유지";
+          crisisProfitEl.style.color = "#34D399";
+          survBanner.className = "survival-banner safe";
+          survBanner.textContent =
+            "④ 위기 생존 입증: 판매량 " + drop + "% 감소에도 월 +" + fmtNum(crisisProfit) +
+            "만 원 흑자를 유지하며, 예비 운영자금 " + fmtNum(totalSafety) + "만 원이 보존되어 1년 이상 100% 생존!";
+        } else {
+          const loss = Math.abs(crisisProfit);
+          const months = loss > 0 ? totalSafety / loss : 999;
+          crisisProfitEl.textContent = "-" + fmtNum(loss) + "만 원 적자 전환";
+          crisisProfitEl.style.color = "#FF758F";
+
+          if (months >= 12) {
+            survBanner.className = "survival-banner safe";
+            survBanner.textContent =
+              "④ 위기 생존 입증: 예비 운영자금 " + fmtNum(totalSafety) + "만 원 ÷ 월 적자 " + fmtNum(loss) +
+              "만 원 = 약 " + months.toFixed(1) + "개월 생존! 최소 1년(12개월) 이상 버틸 수 있음을 입증했습니다.";
+          } else {
+            survBanner.className = "survival-banner warn";
+            survBanner.textContent =
+              "⚠️ 생존 기간 보강 필요: 예비자금 " + fmtNum(totalSafety) + "만 원 ÷ 월 적자 " + fmtNum(loss) +
+              "만 원 = " + months.toFixed(1) + "개월 (12개월 미만). 예비 운영자금을 늘리거나 고정비를 줄이세요!";
+          }
+        }
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        state.simPreset = key;
+        state.cap = { ...p.cap };
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-preset") === key);
+        });
+
+        CAPITAL_ITEMS.forEach((f) => {
+          const inp = document.getElementById("cap-" + f.key);
+          if (inp) inp.value = state.cap[f.key];
+        });
+
+        document.getElementById("sim-price").value = p.price;
+        document.getElementById("sim-qty").value = p.qty;
+        document.getElementById("sim-fixed").value = p.fixed;
+        document.getElementById("sim-var").value = p.variable;
+
+        recalcSimulator();
+      }
+
+      /* ===================================================================
+         5. TAB 3: 20-QUESTION CBT RENDERER
+         =================================================================== */
+      function getActiveCbtQueue() {
+        if (state.cbtWrongOnly && state.cbtWrongIds.length > 0) {
+          return state.cbtOrder.filter((id) => state.cbtWrongIds.includes(id));
+        }
+        return state.cbtOrder;
+      }
+
+      function renderCbt() {
+        const wrongCount = state.cbtWrongIds.length;
+        const wrongBtn = document.getElementById("btn-cbt-wrong");
+        const autoBtn = document.getElementById("btn-cbt-auto");
+
+        if (state.cbtWrongOnly && wrongCount === 0) {
+          state.cbtWrongOnly = false;
+        }
+
+        if (wrongBtn) {
+          wrongBtn.textContent = "오답만 (" + wrongCount + ")";
+          wrongBtn.className = state.cbtWrongOnly ? "cbt-mini-btn active-crimson" : "cbt-mini-btn";
+        }
+
+        if (autoBtn) {
+          autoBtn.textContent = state.cbtAutoNext ? "⚡ 자동넘김 ON" : "⚡ 자동넘김 OFF";
+          autoBtn.className = state.cbtAutoNext ? "cbt-mini-btn active-cyan" : "cbt-mini-btn";
+        }
+
+        const queue = getActiveCbtQueue();
+        if (state.cbtCursor >= queue.length) state.cbtCursor = 0;
+
+        const qId = queue[state.cbtCursor];
+        const qObj = CBT_QUESTIONS.find((q) => q.id === qId) || CBT_QUESTIONS[0];
+        const chosen = state.cbtAnswers[qObj.id];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === qObj.ans;
+        const isWrong = hasAnswered && chosen !== qObj.ans;
+
+        document.getElementById("cbt-counter-text").textContent =
+          "문항 " + (state.cbtCursor + 1) + " / " + queue.length;
+        document.getElementById("cbt-progress-fill").style.width =
+          Math.round(((state.cbtCursor + 1) / queue.length) * 100) + "%";
+
+        const letters = ["A", "B", "C", "D"];
+        const optionsHtml = qObj.opts.map((optStr, idx) => {
+          let cls = "opt-btn";
+          let statusPill = "";
+          if (hasAnswered) {
+            if (idx === qObj.ans) {
+              cls += " opt-correct";
+              statusPill = '<span class="pill pill-emerald" style="margin-left:auto;">✓ 정답</span>';
+            } else if (idx === chosen) {
+              cls += " opt-wrong";
+              statusPill = '<span class="pill pill-crimson" style="margin-left:auto;">✕ 오답</span>';
+            } else {
+              cls += " opt-dim";
+            }
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt-idx="' + idx + '" data-qid="' + qObj.id + '">' +
+              '<span class="opt-letter">' + letters[idx] + "</span>" +
+              '<span style="flex:1;">' + optStr + "</span>" +
+              statusPill +
+            "</button>"
+          );
+        }).join("");
+
+        let feedbackHtml = "";
+        if (isWrong) {
+          feedbackHtml =
+            '<div class="feedback-drawer hold-wrong">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                '<span style="font-size:12px; font-weight:900; color:#FF758F;">⏸ 오답 HOLD · 핵심 공식 확인</span>' +
+                '<span class="pill pill-crimson">정답: ' + letters[qObj.ans] + "</span>" +
+              "</div>" +
+              '<div class="exp-text">💡 ' + qObj.exp + "</div>" +
+              '<button type="button" class="btn-hold-next" data-action="cbt-next">이해 완료 · 다음 문항 →</button>' +
+            "</div>";
+        } else if (isCorrect) {
+          feedbackHtml =
+            '<div class="feedback-drawer pass-correct">' +
+              '<div style="font-size:12.5px; font-weight:800; color:#A7F3D0;">' +
+                "✓ 정답입니다! " + (state.cbtAutoNext ? "잠시 후 다음 문항으로 이동합니다..." : "다음 문항 버튼을 눌러주세요.") +
+              "</div>" +
+              '<div class="exp-text">💡 ' + qObj.exp + "</div>" +
+              '<button type="button" class="btn-primary-next" data-action="cbt-next">다음 문항 →</button>' +
+            "</div>";
+        }
+
+        const cardGlow = isWrong ? "crimson-glow" : isCorrect ? "cyan-glow" : "";
+        document.getElementById("cbt-question-mount").innerHTML =
+          '<article class="glass-card ' + cardGlow + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+              '<span class="pill pill-cyan">' + qObj.tag + "</span>" +
+              '<span style="font-size:11.5px; font-weight:800; color:var(--text-muted);">Q' + String(qObj.id).padStart(2, "0") + "</span>" +
+            "</div>" +
+            '<p class="q-stem">' + qObj.q + "</p>" +
+            '<div class="opt-list">' + optionsHtml + "</div>" +
+            feedbackHtml +
+          "</article>";
+      }
+
+      /* ===================================================================
+         6. TAB 4: MODEL ANSWERS & CHECKLIST RENDERER
+         =================================================================== */
+      function renderModelAnswers() {
+        const mount = document.getElementById("model-answer-mount");
+        if (!mount) return;
+        mount.innerHTML = MODEL_ANSWERS.map((m) => {
+          return (
+            '<article class="model-card ' + (m.crisis ? "crisis-model" : "") + '">' +
+              "<h4>" + m.title + "</h4>" +
+              "<p>" + m.html + "</p>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderChecklist() {
+        const mount = document.getElementById("blank-checklist-mount");
+        if (!mount) return;
+        let totalPts = 0;
+
+        mount.innerHTML = CHECKLIST_ITEMS.map((item) => {
+          const done = Boolean(state.checklistDone[item.id]);
+          if (done) totalPts += item.pts;
+          return (
+            '<button type="button" class="checklist-row ' + (done ? "done" : "") + '" data-chk-id="' + item.id + '">' +
+              '<span class="chk-box">' + (done ? "✓" : "") + "</span>" +
+              '<span style="font-size:12.5px; font-weight:800; flex:1;">' + item.label + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        const pill = document.getElementById("checklist-score-pill");
+        if (pill) pill.textContent = totalPts + " / 100점";
+      }
+
+      /* ===================================================================
+         7. TAB SWITCHER
+         =================================================================== */
+      function switchTab(tabName) {
+        if (autoAdvanceTimer) {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+        state.activeTab = tabName;
+
+        document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+
+        ["map", "sim", "quiz", "ans"].forEach((t) => {
+          const panel = document.getElementById("panel-" + t);
+          if (panel) panel.classList.toggle("active", t === tabName);
+        });
+
+        if (tabName === "quiz") renderCbt();
+        if (tabName === "ans") renderChecklist();
+        window.scrollTo(0, 0);
+      }
+
+      /* ===================================================================
+         8. SINGLE DELEGATED EVENT LISTENERS (ZERO INLINE JS BUGS)
+         =================================================================== */
+      document.addEventListener("click", function (e) {
+        try {
+          // 1) Navigation Tab Switch
+          const tabBtn = e.target.closest("[data-tab]");
+          if (tabBtn) {
+            switchTab(tabBtn.getAttribute("data-tab"));
+            return;
+          }
+
+          // 2) Active Recall Individual Pill Reveal
+          const recallPill = e.target.closest(".recall-pill");
+          if (recallPill && state.recallMode) {
+            recallPill.classList.toggle("revealed");
+            return;
+          }
+
+          // 3) Preset Selection in Simulator
+          const presetBtn = e.target.closest("[data-preset]");
+          if (presetBtn) {
+            applyPreset(presetBtn.getAttribute("data-preset"));
+            return;
+          }
+
+          // 4) Crisis Drop Percentage Selector
+          const dropBtn = e.target.closest("[data-drop]");
+          if (dropBtn) {
+            state.dropPct = Number(dropBtn.getAttribute("data-drop")) || 50;
+            document.querySelectorAll(".drop-btn").forEach((b) => {
+              b.classList.toggle("active", Number(b.getAttribute("data-drop")) === state.dropPct);
+            });
+            document.getElementById("btn-crisis-trigger").textContent =
+              "🚨 EVENT 01 발동! (예상 판매량 " + state.dropPct + "% 감소 시뮬레이션)";
+            state.crisisOpen = true;
+            document.getElementById("crisis-result-box").classList.add("open");
+            recalcSimulator();
+            return;
+          }
+
+          // 5) Crisis Lever Toggle
+          const leverBtn = e.target.closest("[data-lever-id]");
+          if (leverBtn) {
+            const lvId = leverBtn.getAttribute("data-lever-id");
+            state.checkedLevers[lvId] = !state.checkedLevers[lvId];
+            renderCrisisLevers();
+            return;
+          }
+
+          // 6) CBT Option Answer Selection
+          const optBtn = e.target.closest("[data-opt-idx]");
+          if (optBtn) {
+            if (autoAdvanceTimer) {
+              clearTimeout(autoAdvanceTimer);
+              autoAdvanceTimer = null;
+            }
+            const qId = Number(optBtn.getAttribute("data-qid"));
+            const optIdx = Number(optBtn.getAttribute("data-opt-idx"));
+            const qObj = CBT_QUESTIONS.find((q) => q.id === qId);
+            if (!qObj) return;
+
+            state.cbtAnswers[qId] = optIdx;
+            if (optIdx === qObj.ans) {
+              state.cbtWrongIds = state.cbtWrongIds.filter((id) => id !== qId);
+              persistState();
+              renderCbt();
+              if (state.cbtAutoNext) {
+                autoAdvanceTimer = setTimeout(function () {
+                  const qList = getActiveCbtQueue();
+                  state.cbtCursor = (state.cbtCursor + 1) % qList.length;
+                  renderCbt();
+                }, 700);
+              }
+            } else {
+              if (!state.cbtWrongIds.includes(qId)) {
+                state.cbtWrongIds.push(qId);
+              }
+              persistState();
+              renderCbt();
+            }
+            return;
+          }
+
+          // 7) 60-Second Checklist Item Toggle
+          const chkBtn = e.target.closest("[data-chk-id]");
+          if (chkBtn) {
+            const cId = chkBtn.getAttribute("data-chk-id");
+            state.checklistDone[cId] = !state.checklistDone[cId];
+            persistState();
+            renderChecklist();
+            return;
+          }
+
+          // 8) General Data Actions
+          const actionBtn = e.target.closest("[data-action]");
+          if (actionBtn) {
+            const act = actionBtn.getAttribute("data-action");
+            if (act === "toggle-recall") {
+              state.recallMode = !state.recallMode;
+              document.body.classList.toggle("recall-mode", state.recallMode);
+              actionBtn.classList.toggle("on", state.recallMode);
+              document.getElementById("recall-state-label").textContent = state.recallMode ? "ON" : "OFF";
+              document.querySelectorAll(".recall-pill").forEach((el) => el.classList.remove("revealed"));
+            } else if (act === "toggle-crisis") {
+              state.crisisOpen = !state.crisisOpen;
+              document.getElementById("crisis-result-box").classList.toggle("open", state.crisisOpen);
+              if (state.crisisOpen) recalcSimulator();
+            } else if (act === "cbt-next") {
+              if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+              const qList = getActiveCbtQueue();
+              state.cbtCursor = (state.cbtCursor + 1) % qList.length;
+              renderCbt();
+            } else if (act === "cbt-prev") {
+              if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+              const qList = getActiveCbtQueue();
+              state.cbtCursor = (state.cbtCursor - 1 + qList.length) % qList.length;
+              renderCbt();
+            } else if (act === "cbt-shuffle") {
+              if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+              const arr = state.cbtOrder.slice();
+              for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+              }
+              state.cbtOrder = arr;
+              state.cbtCursor = 0;
+              renderCbt();
+            } else if (act === "cbt-auto") {
+              state.cbtAutoNext = !state.cbtAutoNext;
+              persistState();
+              renderCbt();
+            } else if (act === "cbt-wrong") {
+              if (state.cbtWrongIds.length > 0) {
+                state.cbtWrongOnly = !state.cbtWrongOnly;
+                state.cbtCursor = 0;
+                renderCbt();
+              }
+            } else if (act === "cbt-reset") {
+              if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+              state.cbtAnswers = {};
+              state.cbtWrongIds = [];
+              state.cbtWrongOnly = false;
+              state.cbtCursor = 0;
+              persistState();
+              renderCbt();
+            } else if (act === "checklist-reset") {
+              state.checklistDone = {};
+              persistState();
+              renderChecklist();
+            }
+          }
+        } catch (err) {
+          console.error("Click handler error:", err);
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        try {
+          const capKey = e.target.getAttribute("data-cap-key");
+          if (capKey) {
+            state.cap[capKey] = Math.max(0, parseFloat(e.target.value) || 0);
+            recalcSimulator();
+            return;
+          }
+          if (e.target.hasAttribute("data-sim-field")) {
+            recalcSimulator();
+          }
+        } catch (err) {
+          console.error("Input handler error:", err);
+        }
+      });
+
+      /* ===================================================================
+         9. BOOTSTRAP APP
+         =================================================================== */
+      hydrateState();
+      renderTocList();
+      renderCapitalInputs();
+      renderCrisisLevers();
+      applyPreset("jachwi");
+      renderModelAnswers();
+      renderChecklist();
+      renderCbt();
+      updateMasteryBadge();
+    })();
+  </script>
+</body>
+</html>
